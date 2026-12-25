@@ -1,0 +1,27 @@
+<!-- Mastering ClickHouse, Chapter 12 lab: the lumen_cluster definition (Section 12.1) for all four
+     servers, with the user and password the servers use to reach each other (lab Step 2) and the
+     Keeper client section (lab Step 1). -->
+<clickhouse>
+  <remote_servers>
+    <lumen_cluster>
+      <shard>
+        <internal_replication>true</internal_replication>
+        <replica><host>ch-s1-r1</host><port>9000</port><user>default</user><password>lumen</password></replica>
+        <replica><host>ch-s1-r2</host><port>9000</port><user>default</user><password>lumen</password></replica>
+      </shard>
+      <shard>
+        <internal_replication>true</internal_replication>
+        <replica><host>ch-s2-r1</host><port>9000</port><user>default</user><password>lumen</password></replica>
+        <replica><host>ch-s2-r2</host><port>9000</port><user>default</user><password>lumen</password></replica>
+      </shard>
+    </lumen_cluster>
+  </remote_servers>
+  <zookeeper>
+    <node><host>keeper-1</host><port>9181</port></node>
+    <node><host>keeper-2</host><port>9181</port></node>
+    <node><host>keeper-3</host><port>9181</port></node>
+  </zookeeper>
+  <distributed_ddl>
+    <path>/clickhouse/task_queue/ddl</path>
+  </distributed_ddl>
+</clickhouse>

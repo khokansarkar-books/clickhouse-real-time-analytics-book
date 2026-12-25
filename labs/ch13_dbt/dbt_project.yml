@@ -1,0 +1,8 @@
+# Mastering ClickHouse, Chapter 13 lab Step 8: the mart_city_daily model in dbt.
+# Needs: pip install dbt-clickhouse, the Chapter 13 lab tables in a ClickHouse server, and
+# CLICKHOUSE_PASSWORD set. Run from this folder:  dbt build --profiles-dir .
+name: lumen
+version: "1.0.0"
+config-version: 2
+profile: lumen
+model-paths: ["models"]

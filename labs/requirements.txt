@@ -1,0 +1,5 @@
+chdb>=4.6          # the ClickHouse engine in-process: runs the labs with nothing else installed
+clickhouse-connect # the Python client, for the server labs and the ch03/ch07 scripts
+pandas             # used by ch03_first_query.py
+pyyaml             # used by tools/check_listings.py
+kafka-python       # used by ch08_produce_trips.py

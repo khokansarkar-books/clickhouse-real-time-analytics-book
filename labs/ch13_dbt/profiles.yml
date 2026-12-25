@@ -1,0 +1,11 @@
+# Section 13.3 (chapters/ch13-data-pipelines/13.3-dbt-with-clickhouse-1.yaml)
+lumen:
+  target: dev
+  outputs:
+    dev:
+      type: clickhouse
+      host: localhost
+      port: 8123
+      user: default
+      password: "{{ env_var('CLICKHOUSE_PASSWORD') }}"
+      schema: lumen_dev

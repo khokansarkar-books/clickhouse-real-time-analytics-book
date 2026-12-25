@@ -1,0 +1,4 @@
+# Files the labs write (Parquet and CSV exports, the local Iceberg table)
+*
+!.gitignore
+!trips.csv

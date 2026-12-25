@@ -1,0 +1,17 @@
+# Runs on every push and pull request: every listing must parse, and every chapter lab must run on chDB.
+name: check
+on: [push, pull_request]
+jobs:
+  labs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install chdb pyyaml
+      - name: Every listing and config file parses
+        run: python tools/check_listings.py
+      - name: Every chapter lab runs on chDB
+        # Chapter 18's public-dataset steps need S3 access; run them locally with python labs/run_all.py 18
+        run: python labs/run_all.py --offline

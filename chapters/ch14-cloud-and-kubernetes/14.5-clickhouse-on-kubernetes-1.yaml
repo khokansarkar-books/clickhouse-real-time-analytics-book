@@ -1,0 +1,13 @@
+# Mastering ClickHouse, Chapter 14: Section 14.5
+# Listing as printed in the book. See labs/ for runnable versions and ERRATA.md for corrections.
+
+apiVersion: clickhouse.com/v1alpha1
+kind: KeeperCluster
+metadata:
+  name: lumen-keeper
+spec:
+  replicas: 3            # must be odd
+  dataVolumeClaimSpec:
+    resources:
+      requests:
+        storage: 5Gi

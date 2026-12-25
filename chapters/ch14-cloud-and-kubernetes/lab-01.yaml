@@ -1,0 +1,10 @@
+# Mastering ClickHouse, Chapter 14: Lab: ClickHouse on Kubernetes with the official operator
+# Listing as printed in the book. See labs/ for runnable versions and ERRATA.md for corrections.
+
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+nodes:
+  - role: control-plane
+  - role: worker
+  - role: worker
+  - role: worker

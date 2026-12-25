@@ -1,0 +1,17 @@
+# Mastering ClickHouse, Chapter 12: Lab: Build a 2-shard, 2-replica cluster for Lumen Rides
+# Listing as printed in the book. See labs/ for runnable versions and ERRATA.md for corrections.
+
+x-ch: &ch
+  image: clickhouse/clickhouse-server:26.8
+  environment:
+    CLICKHOUSE_PASSWORD: lumen
+  depends_on: [keeper-1, keeper-2, keeper-3]
+
+services:
+  keeper-1: { image: clickhouse/clickhouse-keeper:26.8, volumes: [./keeper-1.xml:/etc/clickhouse-keeper/keeper_config.d/keeper.xml] }
+  keeper-2: { image: clickhouse/clickhouse-keeper:26.8, volumes: [./keeper-2.xml:/etc/clickhouse-keeper/keeper_config.d/keeper.xml] }
+  keeper-3: { image: clickhouse/clickhouse-keeper:26.8, volumes: [./keeper-3.xml:/etc/clickhouse-keeper/keeper_config.d/keeper.xml] }
+  ch-s1-r1: { <<: *ch, ports: ["8123:8123"], volumes: [./cluster.xml:/etc/clickhouse-server/config.d/cluster.xml, ./macros-ch-s1-r1.xml:/etc/clickhouse-server/config.d/macros.xml] }
+  ch-s1-r2: { <<: *ch, volumes: [./cluster.xml:/etc/clickhouse-server/config.d/cluster.xml, ./macros-ch-s1-r2.xml:/etc/clickhouse-server/config.d/macros.xml] }
+  ch-s2-r1: { <<: *ch, volumes: [./cluster.xml:/etc/clickhouse-server/config.d/cluster.xml, ./macros-ch-s2-r1.xml:/etc/clickhouse-server/config.d/macros.xml] }
+  ch-s2-r2: { <<: *ch, volumes: [./cluster.xml:/etc/clickhouse-server/config.d/cluster.xml, ./macros-ch-s2-r2.xml:/etc/clickhouse-server/config.d/macros.xml] }

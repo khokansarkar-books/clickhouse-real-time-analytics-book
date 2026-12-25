@@ -1,0 +1,7 @@
+# Lab Step 8: stg_trips, built by the refreshable view in the lab, used as a dbt source.
+version: 2
+sources:
+  - name: lumen
+    schema: lumen
+    tables:
+      - name: stg_trips

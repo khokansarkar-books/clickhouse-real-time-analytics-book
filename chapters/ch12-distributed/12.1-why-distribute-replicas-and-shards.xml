@@ -1,0 +1,20 @@
+<clickhouse>
+  <remote_servers>
+    <lumen_cluster>
+      <shard>
+        <internal_replication>true</internal_replication>
+        <replica><host>ch-s1-r1</host><port>9000</port></replica>
+        <replica><host>ch-s1-r2</host><port>9000</port></replica>
+      </shard>
+      <shard>
+        <internal_replication>true</internal_replication>
+        <replica><host>ch-s2-r1</host><port>9000</port></replica>
+        <replica><host>ch-s2-r2</host><port>9000</port></replica>
+      </shard>
+    </lumen_cluster>
+  </remote_servers>
+  <macros>
+    <shard>01</shard>
+    <replica>ch-s1-r1</replica>
+  </macros>
+</clickhouse>

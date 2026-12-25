@@ -1,0 +1,8 @@
+# Chapter 14 lab, Step 1: a kind cluster with three worker nodes.  kind create cluster --config kind.yaml
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+nodes:
+  - role: control-plane
+  - role: worker
+  - role: worker
+  - role: worker

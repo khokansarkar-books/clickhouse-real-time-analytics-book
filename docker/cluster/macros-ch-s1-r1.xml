@@ -1,0 +1,7 @@
+<!-- Macros for ch-s1-r1 (Section 12.1): its shard and replica name. -->
+<clickhouse>
+  <macros>
+    <shard>01</shard>
+    <replica>ch-s1-r1</replica>
+  </macros>
+</clickhouse>

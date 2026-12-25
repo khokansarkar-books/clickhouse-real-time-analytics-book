@@ -1,0 +1,13 @@
+# Mastering ClickHouse, Chapter 13: Section 13.3 (A first model)
+# Listing as printed in the book. See labs/ for runnable versions and ERRATA.md for corrections.
+
+lumen:
+  target: dev
+  outputs:
+    dev:
+      type: clickhouse
+      host: localhost
+      port: 8123
+      user: default
+      password: "{{ env_var('CLICKHOUSE_PASSWORD') }}"
+      schema: lumen_dev

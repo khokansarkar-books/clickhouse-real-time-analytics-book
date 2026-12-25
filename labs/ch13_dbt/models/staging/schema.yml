@@ -1,0 +1,11 @@
+# Section 13.3 (chapters/ch13-data-pipelines/13.3-dbt-with-clickhouse-3.yaml).
+# The accepted_range test needs the dbt_utils package: add it to packages.yml and run dbt deps.
+version: 2
+models:
+  - name: stg_trips
+    columns:
+      - name: trip_id
+        tests: [not_null, unique]
+      - name: fare
+        tests:
+          - dbt_utils.accepted_range: { min_value: 0, max_value: 500 }

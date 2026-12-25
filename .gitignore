@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+# dbt
+labs/ch13_dbt/target/
+labs/ch13_dbt/dbt_packages/
+labs/ch13_dbt/logs/

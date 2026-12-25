@@ -1,0 +1,21 @@
+# Mastering ClickHouse, Chapter 20: Section 20.8 (Milestone 1: Foundation)
+# Listing as printed in the book. See labs/ for runnable versions and ERRATA.md for corrections.
+
+services:
+  clickhouse:
+    image: clickhouse/clickhouse-server:26.8
+    environment: { CLICKHOUSE_PASSWORD: lumen, CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: "1" }
+    ports: ["8123:8123", "9000:9000"]
+  redpanda:
+    image: docker.redpanda.com/redpandadata/redpanda:latest
+    command: >
+      redpanda start --mode dev-container --smp 1
+      --kafka-addr internal://0.0.0.0:9092,external://0.0.0.0:19092
+      --advertise-kafka-addr internal://redpanda:9092,external://localhost:19092
+    ports: ["19092:19092"]
+  postgres:
+    image: postgres:17
+    environment: { POSTGRES_PASSWORD: lumen, POSTGRES_DB: lumen }
+  grafana:
+    image: grafana/grafana:latest
+    ports: ["3000:3000"]

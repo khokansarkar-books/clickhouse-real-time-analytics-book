@@ -1,0 +1,11 @@
+# Mastering ClickHouse, Chapter 13: Section 13.3 (Tests)
+# Listing as printed in the book. See labs/ for runnable versions and ERRATA.md for corrections.
+
+models:
+  - name: stg_trips
+    columns:
+      - name: trip_id
+        tests: [not_null, unique]
+      - name: fare
+        tests:
+          - dbt_utils.accepted_range: { min_value: 0, max_value: 500 }

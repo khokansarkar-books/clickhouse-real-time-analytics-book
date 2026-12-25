@@ -1,0 +1,4 @@
+# Mastering ClickHouse, Chapter 3: Section 3.2 (Where a server keeps its files)
+# Listing as printed in the book. See labs/ for runnable versions and ERRATA.md for corrections.
+
+listen_host: 0.0.0.0

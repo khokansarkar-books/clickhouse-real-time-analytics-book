@@ -1,0 +1,43 @@
+# Chapter 14 lab, Step 3: Keeper and ClickHouse from Section 14.5, with the lab's laptop changes
+# (1 shard, 2 replicas, no storageClassName, 10Gi, 1 CPU and 2Gi) and the password Secret.
+#   kubectl create namespace lumen
+#   kubectl create secret generic clickhouse-password -n lumen --from-literal=password='Lumen-Lab-Passw0rd!'
+#   kubectl apply -n lumen -f lumen.yaml
+#   kubectl get pods -n lumen -w
+apiVersion: clickhouse.com/v1alpha1
+kind: KeeperCluster
+metadata:
+  name: lumen-keeper
+spec:
+  replicas: 3            # must be odd
+  dataVolumeClaimSpec:
+    resources:
+      requests:
+        storage: 5Gi
+---
+apiVersion: clickhouse.com/v1alpha1
+kind: ClickHouseCluster
+metadata:
+  name: lumen
+spec:
+  shards: 1
+  replicas: 2            # per shard
+  keeperClusterRef:
+    name: lumen-keeper
+  dataVolumeClaimSpec:
+    resources:
+      requests:
+        storage: 10Gi
+  containerTemplate:
+    image:
+      repository: clickhouse/clickhouse-server
+      tag: "26.8"
+    resources:
+      requests: { cpu: "1", memory: "2Gi" }
+      limits:   { cpu: "1", memory: "2Gi" }
+  settings:
+    defaultUserPassword:
+      passwordType: password
+      secret:
+        name: clickhouse-password
+        key: password

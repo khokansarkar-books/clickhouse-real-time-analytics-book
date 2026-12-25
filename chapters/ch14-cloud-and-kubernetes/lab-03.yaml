@@ -1,0 +1,10 @@
+# Mastering ClickHouse, Chapter 14: Lab: ClickHouse on Kubernetes with the official operator
+# Fragment: the settings block to add to the ClickHouseCluster spec (see labs/ch14_kubernetes/lumen.yaml).
+# Listing as printed in the book. See labs/ for runnable versions and ERRATA.md for corrections.
+
+  settings:
+    defaultUserPassword:
+      passwordType: password
+      secret:
+        name: clickhouse-password
+        key: password

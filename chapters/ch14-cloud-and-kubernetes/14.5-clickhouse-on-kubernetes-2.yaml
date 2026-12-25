@@ -1,0 +1,24 @@
+# Mastering ClickHouse, Chapter 14: Section 14.5
+# Listing as printed in the book. See labs/ for runnable versions and ERRATA.md for corrections.
+
+apiVersion: clickhouse.com/v1alpha1
+kind: ClickHouseCluster
+metadata:
+  name: lumen
+spec:
+  shards: 2
+  replicas: 2            # per shard
+  keeperClusterRef:
+    name: lumen-keeper
+  dataVolumeClaimSpec:
+    storageClassName: fast-ssd
+    resources:
+      requests:
+        storage: 500Gi
+  containerTemplate:
+    image:
+      repository: clickhouse/clickhouse-server
+      tag: "26.8"
+    resources:
+      requests: { cpu: "8", memory: "64Gi" }
+      limits:   { cpu: "8", memory: "64Gi" }

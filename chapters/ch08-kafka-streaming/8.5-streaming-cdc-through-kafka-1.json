@@ -1,0 +1,4 @@
+{"before": {"rider_id": 81734, "plan": "monthly"},
+ "after":  {"rider_id": 81734, "plan": "annual"},
+ "op": "u", "ts_ms": 1765440000000,
+ "source": {"lsn": 2893741120}}
