@@ -2,9 +2,9 @@
 
 Corrections to the code printed in *Mastering ClickHouse* (January 2027 edition), the pieces this repository adds, and what has and has not been tested.
 
-The listings in [`chapters/`](chapters/) stay exactly as printed. The corrected versions are in [`labs/`](labs/), where each correction is marked `CORRECTION` next to the statement. If you find another problem, please open an issue with the section number and the error message.
+The listings in [`chapters/`](chapters/) match the book as printed. The corrections below were made in the book on 26 December 2026, so `chapters/` shows the corrected listings. If your copy is older and still has the code in the "Problem" column, use the fix. The runnable versions in [`labs/`](labs/) mark each fix with `CORRECTION`. If you find another problem, please open an issue with the section number and the error message.
 
-## Corrections to printed listings
+## Corrections (in the book from 26 December 2026)
 
 | Section | File | Problem | Fix |
 | --- | --- | --- | --- |

@@ -22,7 +22,7 @@ FROM icebergS3('https://datasets-documentation.s3.amazonaws.com/lake_formats/ice
 -- >>> chapters/ch18-lakehouse/lab-03.sql
 SET allow_insert_into_iceberg = 1;
 DROP TABLE IF EXISTS default.city_daily_lake;
--- CORRECTION (see ERRATA.md): Iceberg has no unsigned 64-bit integer, so ClickHouse refuses a
+-- CORRECTION (in the book since 26 December 2026; see ERRATA.md): Iceberg has no unsigned 64-bit integer, so ClickHouse refuses a
 -- UInt64 column in an Iceberg table. Use Int64 for trips.
 -- On a server, the table goes in the server's user_files folder, as printed:
 -- @server

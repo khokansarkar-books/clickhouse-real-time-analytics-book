@@ -66,7 +66,7 @@ SELECT count() FROM lumen.feedback;
 
 -- Step 3: embed the messages
 -- @server
--- CORRECTION (see ERRATA.md): ClickHouse refuses AI functions in mutations (ALTER TABLE ... UPDATE),
+-- CORRECTION (in the book since 26 December 2026; see ERRATA.md): ClickHouse refuses AI functions in mutations (ALTER TABLE ... UPDATE),
 -- so as printed this fails. Build an embedded copy with INSERT ... SELECT and swap it in instead.
 -- >>> chapters/ch17-ai-and-agents/lab-03.sql
 -- @expect-error 48

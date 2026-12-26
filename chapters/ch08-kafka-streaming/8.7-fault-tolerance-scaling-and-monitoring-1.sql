@@ -4,5 +4,5 @@
 
 DETACH TABLE trip_events_queue;     -- stop consuming; offsets stay committed
 DROP VIEW trip_events_mv;
-CREATE MATERIALIZED VIEW trip_events_mv TO trips AS SELECT ...;   -- new logic
-ATTACH TABLE trip_events_queue;     -- resume from the last committed offset
+ATTACH TABLE trip_events_queue;     -- no view attached yet, so nothing is read
+CREATE MATERIALIZED VIEW trip_events_mv TO trips AS SELECT ...;   -- new logic; resumes from the last committed offset

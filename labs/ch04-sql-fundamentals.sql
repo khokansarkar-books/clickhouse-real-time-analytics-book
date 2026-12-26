@@ -112,7 +112,7 @@ DELETE FROM riders WHERE rider_id = 2;
 UPDATE riders SET plan = 'annual', updated_at = now() WHERE rider_id = 1;
 
 -- >>> chapters/ch04-sql-fundamentals/4.3-dml-inserting-updating-and-deleting-5.sql
--- CORRECTION (see ERRATA.md): these two settings can only be set when a table is created;
+-- CORRECTION (in the book since 26 December 2026; see ERRATA.md): these two settings can only be set when a table is created;
 -- ALTER TABLE ... MODIFY SETTING is refused. Recreate the table with them instead:
 -- @expect-error 36
 ALTER TABLE riders MODIFY SETTING

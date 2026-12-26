@@ -7,7 +7,7 @@ CREATE TABLE trips_hourly_agg
     vehicle_model  LowCardinality(String),
     hour           DateTime,
     trips          SimpleAggregateFunction(sum, UInt64),
-    revenue        SimpleAggregateFunction(sum, Decimal(18, 2)),
+    revenue        SimpleAggregateFunction(sum, Decimal(38, 2)),
     riders         AggregateFunction(uniq, UInt32),
     avg_duration   AggregateFunction(avg, UInt32),
     p95_duration   AggregateFunction(quantile(0.95), UInt32)
