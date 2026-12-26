@@ -39,7 +39,7 @@ SETTINGS join_algorithm = 'full_sorting_merge';
 SELECT
     city,
     quantiles(0.5, 0.9, 0.99)(duration_s)        AS p50_p90_p99,
-    -- CORRECTION (see ERRATA.md): quantileTDigest does not accept Decimal, so fare is converted.
+    -- CORRECTION (in the book since 26 December 2026; see ERRATA.md): quantileTDigest does not accept Decimal, so fare is converted.
     quantileTDigest(0.95)(toFloat64(fare))       AS p95_fare,
     quantileExact(0.95)(fare)                    AS p95_fare_exact
 FROM trips

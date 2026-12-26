@@ -4,7 +4,7 @@
 SET allow_insert_into_iceberg = 1;
 
 CREATE TABLE default.city_daily_lake
-(city String, day Date, trips UInt64, revenue Decimal(18, 2))
+(city String, day Date, trips Int64, revenue Decimal(18, 2))
 ENGINE = IcebergLocal('/var/lib/clickhouse/user_files/lake/city_daily/');
 
 INSERT INTO default.city_daily_lake VALUES

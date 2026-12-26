@@ -151,7 +151,7 @@ FROM riders_cdc_queue;
 -- >>> chapters/ch08-kafka-streaming/8.7-fault-tolerance-scaling-and-monitoring-1.sql
 DETACH TABLE trip_events_queue;     -- stop consuming; offsets stay committed
 DROP VIEW trip_events_mv;
--- CORRECTION (see ERRATA.md): a view cannot be created over a detached table, so as printed the
+-- CORRECTION (in the book since 26 December 2026; see ERRATA.md): a view cannot be created over a detached table, so as printed the
 -- CREATE fails. Attach the queue first; with no view attached it still reads nothing.
 -- The new logic is elided in the book; here the Section 8.3 view is recreated, skipping broken rows.
 -- @expect-error UNKNOWN_TABLE

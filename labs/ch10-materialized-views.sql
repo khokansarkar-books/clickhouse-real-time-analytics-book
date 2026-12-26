@@ -53,7 +53,7 @@ CREATE TABLE trips_hourly_agg
     vehicle_model  LowCardinality(String),
     hour           DateTime,
     trips          SimpleAggregateFunction(sum, UInt64),
-    -- CORRECTION (see ERRATA.md): sum() of a Decimal returns Decimal(38, 2), so the column must use it.
+    -- CORRECTION (in the book since 26 December 2026; see ERRATA.md): sum() of a Decimal returns Decimal(38, 2), so the column must use it.
     revenue        SimpleAggregateFunction(sum, Decimal(38, 2)),
     riders         AggregateFunction(uniq, UInt32),
     avg_duration   AggregateFunction(avg, UInt32),

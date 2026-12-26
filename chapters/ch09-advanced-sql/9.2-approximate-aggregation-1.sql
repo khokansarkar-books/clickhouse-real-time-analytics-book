@@ -4,7 +4,7 @@
 SELECT
     city,
     quantiles(0.5, 0.9, 0.99)(duration_s)        AS p50_p90_p99,
-    quantileTDigest(0.95)(fare)                  AS p95_fare,
+    quantileTDigest(0.95)(toFloat64(fare))       AS p95_fare,
     quantileExact(0.95)(fare)                    AS p95_fare_exact
 FROM trips
 WHERE start_time >= today() - 30
