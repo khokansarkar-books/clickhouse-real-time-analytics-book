@@ -87,6 +87,10 @@ chDB runs in a temporary folder that is deleted after each chapter. Files the la
   <a href="https://www.amazon.com/dp/B0HW34T51Z"><b>Get Mastering ClickHouse on Amazon (Kindle)</b></a>
 </p>
 
+## On the website
+
+- [Posts from this book](https://khokansarkar-books.github.io/books/clickhouse-real-time-analytics/#posts): short, practical fixes for real problems
+
 ## Also in the Data & AI Mastering Series
 
 - [Mastering Microsoft Fabric and Fabric IQ](https://www.amazon.com/dp/B0HW2NZ1LL)
